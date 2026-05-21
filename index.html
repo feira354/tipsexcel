@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel Master Guide — Tips, Trik & Rumus</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --surface: #141414;
+    --card: #1a1a1a;
+    --border: #2a2a2a;
+    --accent: #00e676;
+    --accent2: #69f0ae;
+    --accent3: #ffd740;
+    --accent4: #40c4ff;
+    --accent5: #ff6d6d;
+    --text: #f0f0f0;
+    --muted: #888;
+    --code-bg: #0a0a0a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,230,118,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  header::after {
+    content: 'XLS';
+    position: absolute;
+    right: 40px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Space Mono', monospace;
+    font-size: 120px;
+    font-weight: 700;
+    color: rgba(0,230,118,0.04);
+    letter-spacing: -4px;
+    user-select: none;
+  }
+
+  .header-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #000;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  header h1 {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    max-width: 600px;
+  }
+
+  header h1 span { color: var(--accent); }
+
+  header p {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 500px;
+  }
+
+  .stats-bar {
+    display: flex;
+    gap: 32px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 16px 20px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 80px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .section-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .card-accent-line {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card p, .card li {
+    font-size: 13px;
+    color: #bbb;
+    line-height: 1.7;
+  }
+
+  .card ul { list-style: none; padding: 0; }
+
+  .card ul li {
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .card ul li:last-child { border-bottom: none; }
+
+  .card ul li::before {
+    content: '›';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* FORMULA CARD */
+  .formula-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .formula-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .formula-header {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .formula-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .formula-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .badge-lookup { background: rgba(64,196,255,0.15); color: var(--accent4); }
+  .badge-logic { background: rgba(255,109,109,0.15); color: var(--accent5); }
+  .badge-math { background: rgba(0,230,118,0.15); color: var(--accent); }
+  .badge-text { background: rgba(255,215,64,0.15); color: var(--accent3); }
+  .badge-date { background: rgba(105,240,174,0.15); color: var(--accent2); }
+  .badge-stat { background: rgba(179,136,255,0.15); color: #b39ddb; }
+  .badge-new { background: rgba(255,215,64,0.2); color: var(--accent3); }
+
+  .formula-body {
+    padding: 16px 20px;
+  }
+
+  .formula-desc {
+    font-size: 13px;
+    color: #bbb;
+    margin-bottom: 12px;
+  }
+
+  .formula-syntax {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent3);
+    margin-bottom: 10px;
+    word-break: break-all;
+  }
+
+  .formula-example {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .formula-example code {
+    font-family: 'Space Mono', monospace;
+    color: var(--accent2);
+    font-style: normal;
+    font-size: 11px;
+  }
+
+  /* SHORTCUT TABLE */
+  .shortcut-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+  }
+
+  .shortcut-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: border-color 0.2s;
+  }
+
+  .shortcut-item:hover { border-color: var(--accent); }
+
+  .shortcut-desc {
+    font-size: 13px;
+    color: #ccc;
+    flex: 1;
+  }
+
+  .keys {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  kbd {
+    background: #252525;
+    border: 1px solid #3a3a3a;
+    border-bottom: 3px solid #111;
+    border-radius: 5px;
+    padding: 3px 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent3);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .key-sep {
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  /* TIP BOX */
+  .tip-box {
+    background: rgba(0,230,118,0.05);
+    border: 1px solid rgba(0,230,118,0.2);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 12px;
+  }
+
+  .tip-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  .tip-content h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--accent);
+  }
+
+  .tip-content p {
+    font-size: 13px;
+    color: #bbb;
+    line-height: 1.6;
+  }
+
+  .tip-content code {
+    font-family: 'Space Mono', monospace;
+    background: var(--code-bg);
+    color: var(--accent3);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+  }
+
+  /* WARNING BOX */
+  .warn-box {
+    background: rgba(255,215,64,0.05);
+    border: 1px solid rgba(255,215,64,0.2);
+    border-left: 4px solid var(--accent3);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 12px;
+  }
+
+  .warn-box .tip-content h4 { color: var(--accent3); }
+
+  /* COMBO SECTION */
+  .combo-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: border-color 0.2s;
+  }
+
+  .combo-card:hover { border-color: var(--accent4); }
+
+  .combo-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--accent4);
+    font-family: 'Space Mono', monospace;
+  }
+
+  .combo-desc {
+    font-size: 13px;
+    color: #bbb;
+    margin-bottom: 14px;
+  }
+
+  .combo-formula {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent3);
+    line-height: 1.8;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 32px 40px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  footer span { color: var(--accent); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    header, main { padding: 32px 20px; }
+    nav { padding: 0 20px; }
+    nav a { padding: 14px 12px; font-size: 11px; }
+    header::after { display: none; }
+    .stats-bar { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-tag">Excel Master Guide</div>
+  <h1>Tips, Trik &<br><span>Rumus Excel</span><br>Terlengkap</h1>
+  <p>Panduan komprehensif untuk semua kebutuhan pekerjaan yang menggunakan Microsoft Excel — dari pemula hingga mahir.</p>
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-num">40+</span><span class="stat-label">Rumus Penting</span></div>
+    <div class="stat"><span class="stat-num">30+</span><span class="stat-label">Shortcut</span></div>
+    <div class="stat"><span class="stat-num">10+</span><span class="stat-label">Trik Pro</span></div>
+    <div class="stat"><span class="stat-num">6</span><span class="stat-label">Kategori</span></div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <a href="#lookup">🔍 Lookup</a>
+  <a href="#logic">🧠 Logic</a>
+  <a href="#math">📊 Math</a>
+  <a href="#text">✏️ Text</a>
+  <a href="#date">📅 Tanggal</a>
+  <a href="#stat">📈 Statistik</a>
+  <a href="#shortcut">⌨️ Shortcut</a>
+  <a href="#tips">💡 Tips Pro</a>
+  <a href="#combo">🔗 Kombinasi</a>
+</nav>
+
+<main>
+
+  <!-- ===== LOOKUP ===== -->
+  <section class="section" id="lookup">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(64,196,255,0.1);">🔍</div>
+      <div>
+        <div class="section-title">Rumus Lookup & Referensi</div>
+        <div class="section-desc">Mencari dan mengambil data dari tabel atau range lain</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">XLOOKUP</span>
+          <span class="formula-badge badge-new">⭐ Terbaru</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Pengganti modern VLOOKUP — bisa cari ke kiri, lebih fleksibel, tidak perlu nomor kolom.</p>
+          <div class="formula-syntax">=XLOOKUP(lookup_value, lookup_array, return_array, [not_found], [match_mode])</div>
+          <p class="formula-example">Contoh: <code>=XLOOKUP(A2, B:B, C:C, "Tidak Ada")</code></p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">VLOOKUP</span>
+          <span class="formula-badge badge-lookup">Lookup</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Mencari nilai di kolom pertama tabel dan mengembalikan nilai dari kolom tertentu.</p>
+          <div class="formula-syntax">=VLOOKUP(lookup_value, table_array, col_index, [range_lookup])</div>
+          <p class="formula-example">Contoh: <code>=VLOOKUP(A2, $D$2:$F$100, 2, 0)</code></p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">INDEX + MATCH</span>
+          <span class="formula-badge badge-lookup">Kombinasi</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Kombinasi paling powerful — bisa lookup dua arah, lebih cepat dari VLOOKUP untuk data besar.</p>
+          <div class="formula-syntax">=INDEX(return_range, MATCH(lookup_value, lookup_range, 0))</div>
+          <p class="formula-example">Contoh: <code>=INDEX(C:C, MATCH(A2, B:B, 0))</code></p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">HLOOKUP</span>
+          <span class="formula-badge badge-lookup">Lookup</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Seperti VLOOKUP tapi untuk data horizontal — mencari nilai di baris pertama.</p>
+          <div class="formula-syntax">=HLOOKUP(lookup_value, table_array, row_index, [range_lookup])</div>
+          <p class="formula-example">Contoh: <code>=HLOOKUP("Jan", $A$1:$M$5, 3, 0)</code></p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">INDIRECT</span>
+          <span class="formula-badge badge-lookup">Referensi</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Membuat referensi sel dari teks — berguna untuk referensi dinamis ke sheet berbeda.</p>
+          <div class="formula-syntax">=INDIRECT(ref_text, [a1])</div>
+          <p class="formula-example">Contoh: <code>=INDIRECT("Sheet1!A"&B1)</code></p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">OFFSET</span>
+          <span class="formula-badge badge-lookup">Referensi</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Mengembalikan referensi sel/range yang berjarak tertentu dari sel awal — ideal untuk range dinamis.</p>
+          <div class="formula-syntax">=OFFSET(reference, rows, cols, [height], [width])</div>
+          <p class="formula-example">Contoh: <code>=SUM(OFFSET(A1, 0, 0, 5, 1))</code></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== LOGIC ===== -->
+  <section class="section" id="logic">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(255,109,109,0.1);">🧠</div>
+      <div>
+        <div class="section-title">Rumus Logika</div>
+        <div class="section-desc">Membuat kondisi dan keputusan otomatis dalam spreadsheet</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">IF</span>
+          <span class="formula-badge badge-logic">Logic</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Dasar dari semua formula logika — evaluasi kondisi dan kembalikan nilai berbeda.</p>
+          <div class="formula-syntax">=IF(logical_test, value_if_true, value_if_false)</div>
+          <p class="formula-example">Contoh: <code>=IF(A2>=60, "Lulus", "Gagal")</code></p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">IFS</span>
+          <span class="formula-badge badge-logic">Multi Kondisi</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Evaluasi multiple kondisi tanpa nested IF yang rumit — lebih bersih dan mudah dibaca.</p>
+          <div class="formula-syntax">=IFS(test1, val1, test2, val2, ..., TRUE, default)</div>
+          <p class="formula-example">Contoh: <code>=IFS(A2>=90,"A", A2>=80,"B", A2>=70,"C", TRUE,"D")</code></p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">AND / OR</span>
+          <span class="formula-badge badge-logic">Logic</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">AND: semua kondisi harus TRUE. OR: minimal satu kondisi TRUE. Sering dikombinasikan dengan IF.</p>
+          <div class="formula-syntax">=IF(AND(A2>0, B2>0), "OK", "Error")<br>=IF(OR(A2="Ya", B2="Ya"), "Ada", "Tidak")</div>
+          <p class="formula-example">Cek multiple kondisi sekaligus dengan mudah.</p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">IFERROR</span>
+          <span class="formula-badge badge-logic">Error Handling</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Tangkap error (#N/A, #DIV/0!, dll) dan tampilkan nilai pengganti — buat laporan lebih rapi.</p>
+          <div class="formula-syntax">=IFERROR(value, value_if_error)</div>
+          <p class="formula-example">Contoh: <code>=IFERROR(VLOOKUP(A2,B:C,2,0), "Tidak Ditemukan")</code></p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">SWITCH</span>
+          <span class="formula-badge badge-logic">Multi Nilai</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Bandingkan satu nilai terhadap banyak kemungkinan — alternatif elegan dari nested IF.</p>
+          <div class="formula-syntax">=SWITCH(expr, val1, result1, val2, result2, ..., default)</div>
+          <p class="formula-example">Contoh: <code>=SWITCH(A2, 1,"Jan", 2,"Feb", 3,"Mar", "Lainnya")</code></p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">NOT / ISBLANK</span>
+          <span class="formula-badge badge-logic">Cek Nilai</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">NOT membalik logika. ISBLANK cek apakah sel kosong. Berguna untuk validasi data.</p>
+          <div class="formula-syntax">=IF(NOT(ISBLANK(A2)), "Ada Data", "Kosong")</div>
+          <p class="formula-example">Juga tersedia: <code>ISNUMBER, ISTEXT, ISERROR</code></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== MATH ===== -->
+  <section class="section" id="math">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(0,230,118,0.1);">📊</div>
+      <div>
+        <div class="section-title">Rumus Matematika & Agregasi</div>
+        <div class="section-desc">Kalkulasi, penjumlahan bersyarat, dan agregasi data</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">SUMIF / SUMIFS</span>
+          <span class="formula-badge badge-math">Math</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Jumlahkan data berdasarkan satu atau lebih kriteria — sangat sering dipakai di laporan keuangan.</p>
+          <div class="formula-syntax">=SUMIF(range, criteria, sum_range)<br>=SUMIFS(sum_range, range1, crit1, range2, crit2)</div>
+          <p class="formula-example">Contoh: <code>=SUMIFS(D:D, B:B, "Jakarta", C:C, "Q1")</code></p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">COUNTIF / COUNTIFS</span>
+          <span class="formula-badge badge-math">Math</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Hitung jumlah sel yang memenuhi kriteria tertentu — ideal untuk analisis frekuensi.</p>
+          <div class="formula-syntax">=COUNTIF(range, criteria)<br>=COUNTIFS(range1, crit1, range2, crit2)</div>
+          <p class="formula-example">Contoh: <code>=COUNTIF(B:B, ">=100")</code></p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">AVERAGEIF / AVERAGEIFS</span>
+          <span class="formula-badge badge-math">Math</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Rata-rata nilai yang memenuhi kondisi tertentu — berguna untuk analisis performa per kategori.</p>
+          <div class="formula-syntax">=AVERAGEIF(range, criteria, average_range)<br>=AVERAGEIFS(avg_range, range1, crit1)</div>
+          <p class="formula-example">Contoh: <code>=AVERAGEIF(C:C, "Sales", D:D)</code></p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">SUBTOTAL</span>
+          <span class="formula-badge badge-math">Agregasi</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Hitung total yang mengabaikan baris tersembunyi/filter — wajib dipakai di tabel yang bisa difilter.</p>
+          <div class="formula-syntax">=SUBTOTAL(function_num, range1, ...)</div>
+          <p class="formula-example">Contoh: <code>=SUBTOTAL(9, D2:D100)</code> → 9 = SUM, 1 = AVERAGE</p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">ROUND / ROUNDUP / ROUNDDOWN</span>
+          <span class="formula-badge badge-math">Math</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Bulatkan angka ke desimal atau puluhan tertentu — penting untuk kalkulasi keuangan.</p>
+          <div class="formula-syntax">=ROUND(number, num_digits)<br>=ROUNDUP(number, num_digits)</div>
+          <p class="formula-example">Contoh: <code>=ROUND(A2/3, 2)</code> → hasil 2 desimal</p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">MOD / INT / ABS</span>
+          <span class="formula-badge badge-math">Math</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">MOD: sisa pembagian. INT: bulatkan ke bawah. ABS: nilai absolut (tanpa negatif).</p>
+          <div class="formula-syntax">=MOD(number, divisor)<br>=INT(number) | =ABS(number)</div>
+          <p class="formula-example">Contoh: <code>=MOD(ROW(), 2)</code> → cek baris ganjil/genap</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== TEXT ===== -->
+  <section class="section" id="text">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(255,215,64,0.1);">✏️</div>
+      <div>
+        <div class="section-title">Rumus Teks</div>
+        <div class="section-desc">Manipulasi, ekstrak, dan format data teks</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">CONCAT / TEXTJOIN</span>
+          <span class="formula-badge badge-text">Teks</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Gabungkan teks dari multiple sel. TEXTJOIN bisa skip sel kosong dengan delimiter custom.</p>
+          <div class="formula-syntax">=CONCAT(text1, text2, ...)<br>=TEXTJOIN(delimiter, ignore_empty, range)</div>
+          <p class="formula-example">Contoh: <code>=TEXTJOIN(", ", TRUE, A2:A10)</code></p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">LEFT / RIGHT / MID</span>
+          <span class="formula-badge badge-text">Ekstrak</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Ambil karakter dari kiri, kanan, atau tengah teks — untuk ekstrak kode, ID, atau bagian tertentu.</p>
+          <div class="formula-syntax">=LEFT(text, num_chars)<br>=MID(text, start_num, num_chars)</div>
+          <p class="formula-example">Contoh: <code>=LEFT(A2, 3)</code> → 3 karakter pertama</p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">FIND / SEARCH</span>
+          <span class="formula-badge badge-text">Cari</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Temukan posisi karakter dalam teks. FIND case-sensitive, SEARCH tidak. Sering dikombinasikan dengan MID.</p>
+          <div class="formula-syntax">=FIND(find_text, within_text, [start_num])<br>=SEARCH(find_text, within_text)</div>
+          <p class="formula-example">Contoh: <code>=MID(A2, FIND(" ",A2)+1, 100)</code> → ambil setelah spasi</p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">SUBSTITUTE / REPLACE</span>
+          <span class="formula-badge badge-text">Ganti</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Ganti teks tertentu dalam string. SUBSTITUTE ganti berdasarkan nilai, REPLACE berdasarkan posisi.</p>
+          <div class="formula-syntax">=SUBSTITUTE(text, old_text, new_text, [instance])</div>
+          <p class="formula-example">Contoh: <code>=SUBSTITUTE(A2, " ", "_")</code> → ganti spasi dengan _</p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">TRIM / CLEAN</span>
+          <span class="formula-badge badge-text">Bersihkan</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">TRIM hapus spasi berlebih di awal/akhir/tengah. CLEAN hapus karakter non-printable dari import data.</p>
+          <div class="formula-syntax">=TRIM(text)<br>=CLEAN(text)</div>
+          <p class="formula-example">Wajib dipakai saat import data dari sistem lain atau copy-paste!</p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">TEXT</span>
+          <span class="formula-badge badge-text">Format</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Konversi angka/tanggal menjadi teks dengan format tertentu — untuk menggabungkan ke dalam kalimat.</p>
+          <div class="formula-syntax">=TEXT(value, format_text)</div>
+          <p class="formula-example">Contoh: <code>=TEXT(A2,"Rp#,##0")</code> atau <code>=TEXT(TODAY(),"DD MMMM YYYY")</code></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== DATE ===== -->
+  <section class="section" id="date">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(105,240,174,0.1);">📅</div>
+      <div>
+        <div class="section-title">Rumus Tanggal & Waktu</div>
+        <div class="section-desc">Kalkulasi tanggal, umur, deadline, dan jadwal</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">TODAY / NOW</span>
+          <span class="formula-badge badge-date">Tanggal</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">TODAY: tanggal hari ini (update otomatis). NOW: tanggal + waktu sekarang. Dasar semua kalkulasi tanggal dinamis.</p>
+          <div class="formula-syntax">=TODAY() → tanggal hari ini<br>=NOW() → tanggal + jam sekarang</div>
+          <p class="formula-example">Contoh: <code>=TODAY()-A2</code> → berapa hari sejak tanggal di A2</p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">DATEDIF</span>
+          <span class="formula-badge badge-date">Selisih</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Hitung selisih antara dua tanggal dalam satuan hari, bulan, atau tahun — untuk kalkulasi umur atau masa kerja.</p>
+          <div class="formula-syntax">=DATEDIF(start_date, end_date, unit)</div>
+          <p class="formula-example">Unit: "D"=hari, "M"=bulan, "Y"=tahun.<br><code>=DATEDIF(A2, TODAY(), "Y")</code> → umur dalam tahun</p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">WORKDAY / NETWORKDAYS</span>
+          <span class="formula-badge badge-date">Hari Kerja</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">WORKDAY: tambah N hari kerja ke tanggal. NETWORKDAYS: hitung hari kerja antara dua tanggal. Keduanya bisa exclude hari libur.</p>
+          <div class="formula-syntax">=WORKDAY(start_date, days, [holidays])<br>=NETWORKDAYS(start, end, [holidays])</div>
+          <p class="formula-example">Contoh: <code>=WORKDAY(TODAY(), 14, HariLibur)</code></p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">DATE / DAY / MONTH / YEAR</span>
+          <span class="formula-badge badge-date">Komponen</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Ekstrak atau buat tanggal dari komponennya. Berguna untuk grouping data per bulan/tahun.</p>
+          <div class="formula-syntax">=DATE(year, month, day)<br>=YEAR(date) | =MONTH(date) | =DAY(date)</div>
+          <p class="formula-example">Contoh: <code>=DATE(YEAR(A2), MONTH(A2)+1, 1)-1</code> → akhir bulan</p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">EOMONTH</span>
+          <span class="formula-badge badge-date">Tanggal</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Kembalikan tanggal terakhir bulan — N bulan sebelum atau sesudah tanggal referensi. Ideal untuk deadline bulanan.</p>
+          <div class="formula-syntax">=EOMONTH(start_date, months)</div>
+          <p class="formula-example">Contoh: <code>=EOMONTH(TODAY(), 0)</code> → akhir bulan ini<br><code>=EOMONTH(TODAY(), -1)+1</code> → awal bulan ini</p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">WEEKDAY / WEEKNUM</span>
+          <span class="formula-badge badge-date">Minggu</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">WEEKDAY: kembalikan angka hari dalam minggu (1=Minggu). WEEKNUM: nomor minggu dalam tahun.</p>
+          <div class="formula-syntax">=WEEKDAY(date, [return_type])<br>=WEEKNUM(date, [return_type])</div>
+          <p class="formula-example">Contoh: <code>=IF(WEEKDAY(A2,2)>5,"Weekend","Weekday")</code></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== STATISTIK ===== -->
+  <section class="section" id="stat">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(179,136,255,0.1);">📈</div>
+      <div>
+        <div class="section-title">Rumus Statistik & Analisis</div>
+        <div class="section-desc">Analisis data, ranking, dan insight statistik</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">RANK / RANK.EQ</span>
+          <span class="formula-badge badge-stat">Peringkat</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Tentukan peringkat suatu nilai dalam daftar — untuk leaderboard, ranking penjualan, dll.</p>
+          <div class="formula-syntax">=RANK.EQ(number, ref, [order])</div>
+          <p class="formula-example">Contoh: <code>=RANK.EQ(B2, $B$2:$B$100, 0)</code> → peringkat tertinggi = 1</p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">LARGE / SMALL</span>
+          <span class="formula-badge badge-stat">Top N</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">LARGE: ambil nilai ke-N terbesar. SMALL: nilai ke-N terkecil. Untuk top 3, 5, 10 analisis.</p>
+          <div class="formula-syntax">=LARGE(array, k)<br>=SMALL(array, k)</div>
+          <p class="formula-example">Contoh: <code>=LARGE(B:B, 3)</code> → nilai terbesar ke-3</p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">PERCENTILE / QUARTILE</span>
+          <span class="formula-badge badge-stat">Distribusi</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Temukan nilai pada persentil tertentu — untuk analisis distribusi data dan benchmark.</p>
+          <div class="formula-syntax">=PERCENTILE.INC(array, k)<br>=QUARTILE.INC(array, quart)</div>
+          <p class="formula-example">Contoh: <code>=PERCENTILE.INC(B:B, 0.9)</code> → nilai di persentil 90</p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">STDEV / VAR</span>
+          <span class="formula-badge badge-stat">Deviasi</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Standar deviasi dan variansi data — ukur konsistensi/variasi dalam data kamu.</p>
+          <div class="formula-syntax">=STDEV.S(number1, number2, ...)<br>=VAR.S(number1, number2, ...)</div>
+          <p class="formula-example">S = sample, P = population. Gunakan S untuk sampel data.</p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">FORECAST / TREND</span>
+          <span class="formula-badge badge-stat">Prediksi</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Prediksi nilai berdasarkan tren historis menggunakan regresi linear — untuk proyeksi penjualan, dll.</p>
+          <div class="formula-syntax">=FORECAST.LINEAR(x, known_y, known_x)</div>
+          <p class="formula-example">Contoh: <code>=FORECAST.LINEAR(13, B2:B12, A2:A12)</code> → prediksi bulan ke-13</p>
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-header">
+          <span class="formula-name">CORREL / COVARIANCE</span>
+          <span class="formula-badge badge-stat">Korelasi</span>
+        </div>
+        <div class="formula-body">
+          <p class="formula-desc">Ukur hubungan antara dua variabel. CORREL menghasilkan -1 sampai 1 (makin dekat 1 = makin berkorelasi).</p>
+          <div class="formula-syntax">=CORREL(array1, array2)</div>
+          <p class="formula-example">Contoh: <code>=CORREL(B2:B100, C2:C100)</code> → korelasi dua kolom</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== SHORTCUT ===== -->
+  <section class="section" id="shortcut">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(255,215,64,0.1);">⌨️</div>
+      <div>
+        <div class="section-title">Shortcut Keyboard Wajib Hafal</div>
+        <div class="section-desc">Hemat waktu hingga 50% dengan shortcut ini</div>
+      </div>
+    </div>
+
+    <div class="shortcut-grid">
+
+      <div class="shortcut-item">
+        <span class="shortcut-desc">Pilih seluruh kolom</span>
+        <div class="keys"><kbd>Ctrl</kbd><span class="key-sep">+</span><kbd>Space</kbd></div>
+      </div>
+      <div class="shortcut-item">
+        <span class="shortcut-desc">Pilih seluruh baris</span>
+        <div class="keys"><kbd>Shift</kbd><span class="key-sep">+</span><kbd>Space</kbd></div>
+      </div>
+      <div class="shortcut-item">
+        <span class="shortcut-desc">Ke ujung data (atas/bawah/kiri/kanan)</span>
+        <div class="keys"><kbd>Ctrl</kbd><span class="key-sep">+</span><kbd>↑↓←→</kbd></div>
+      </div>
+      <div class="shortcut-item">
+        <span class="shortcut-desc">Pilih hingga ujung data</span>
+        <div class="keys"><kbd>Ctrl</kbd><span class="key-sep">+</span><kbd>Shift</kbd><span class="key-sep">+</span><kbd>→</kbd></div>
+      </div>
+      <div class="shortcut-item">
+        <span class="shortcut-desc">Isi ke bawah (Fill Down)</span>
+        <div class="keys"><kbd>Ctrl</kbd><span class="key-sep">+</span><kbd>D</kbd></div>
+      </div>
+      <div class="shortcut-item">
+        <span class="shortcut-desc">Isi ke kanan (Fill Right)</span>
+        <div class="keys"><kbd>Ctrl</kbd><span class="key-sep">+</span><kbd>R</kbd></div>
+      </div>
+      <div class="shortcut-item">
+        <span class="shortcut-desc">Format sel (Format Cells dialog)</span>
+        <div class="keys"><kbd>Ctrl</kbd><span class="key-sep">+</span><kbd>1</kbd></div>
+      </div>
+      <div class="shortcut-item">
+        <span class="shortcut-desc">Masukkan tanggal hari ini</span>
+        <div class="keys"><kbd>Ctrl</kbd><span class="key-sep">+</span><kbd>;</kbd></div>
+      </div>
+      <div class="shortcut-item">
+        <span class="shortcut-desc">Masukkan waktu sekarang</span>
+        <div class="keys"><kbd>Ctrl</kbd><span class="key-sep">+</span><kbd>Shift</kbd><span class="key-sep">+</span><kbd>;</kbd></div>
+      </div>
+      <div class="shortcut-item">
+        <span class="shortcut-desc">Toggle absolute reference ($)</span>
+        <div class="keys"><kbd>F4</kbd></div>
+      </div>
+      <div class="shortcut-item">
+        <span class="shortcut-desc">Buat/edit named range</span>
+        <div class="keys"><kbd>Ctrl</kbd><span class="key-sep">+</span><kbd>F3</kbd></div>
+      </div>
+      <div class="shortcut-item">
+        <span class="shortcut-desc">AutoSum</span>
+        <div class="keys"><kbd>Alt</kbd><span class="key-sep">+</span><kbd>=</kbd></div>
+      </div>
+      <div class="shortcut-item">
+        <span class="shortcut-desc">Tambah baris/kolom baru</span>
+        <div class="keys"><kbd>Ctrl</kbd><span class="key-sep">+</span><kbd>Shift</kbd><span class="key-sep">+</span><kbd>+</kbd></div>
+      </div>
+      <div class="shortcut-item">
+        <span class="shortcut-desc">Hapus baris/kolom</span>
+        <div class="keys"><kbd>Ctrl</kbd><span class="key-sep">+</span><kbd>-</kbd></div>
+      </div>
+      <div class="shortcut-item">
+        <span class="shortcut-desc">Freeze Panes (via menu)</span>
+        <div class="keys"><kbd>Alt</kbd><span class="key-sep">+</span><kbd>W</kbd><span class="key-sep">+</span><kbd>F</kbd></div>
+      </div>
+      <div class="shortcut-item">
+        <span class="shortcut-desc">Buka Name Box (navigasi cepat)</span>
+        <div class="keys"><kbd>Ctrl</kbd><span class="key-sep">+</span><kbd>G</kbd></div>
+      </div>
+      <div class="shortcut-item">
+        <span class="shortcut-desc">Paste Special</span>
+        <div class="keys"><kbd>Ctrl</kbd><span class="key-sep">+</span><kbd>Alt</kbd><span class="key-sep">+</span><kbd>V</kbd></div>
+      </div>
+      <div class="shortcut-item">
+        <span class="shortcut-desc">Hide/Unhide kolom</span>
+        <div class="keys"><kbd>Ctrl</kbd><span class="key-sep">+</span><kbd>0</kbd></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== TIPS PRO ===== -->
+  <section class="section" id="tips">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(0,230,118,0.1);">💡</div>
+      <div>
+        <div class="section-title">Tips & Trik Pro</div>
+        <div class="section-desc">Rahasia yang dipakai para Excel expert setiap hari</div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">🔒</div>
+      <div class="tip-content">
+        <h4>Gunakan Absolute Reference dengan Bijak</h4>
+        <p>Tambahkan <code>$</code> untuk mengunci baris/kolom saat copy formula. Tekan <kbd>F4</kbd> untuk toggle antara <code>A1 → $A$1 → A$1 → $A1</code>. Kunci range lookup agar tidak bergeser saat formula di-copy ke bawah.</p>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">📋</div>
+      <div class="tip-content">
+        <h4>Format Data sebagai Table (Ctrl+T)</h4>
+        <p>Convert range data menjadi Table Excel. Keuntungan: formula otomatis memakai nama kolom <code>[@Nama]</code>, auto-expand saat data ditambah, filter built-in, dan bisa dijadikan sumber PivotTable yang otomatis update.</p>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">🎨</div>
+      <div class="tip-content">
+        <h4>Conditional Formatting untuk Data Visual</h4>
+        <p>Buat heatmap dengan Color Scale, progress bar dengan Data Bar, atau highlight otomatis sel yang memenuhi kondisi. Gunakan formula custom seperti <code>=A2=MAX($A$2:$A$100)</code> untuk highlight nilai tertinggi secara otomatis.</p>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <div class="tip-icon">⚡</div>
+      <div class="tip-content">
+        <h4>Paste Special — Fitur yang Sering Diabaikan</h4>
+        <p>Tekan <kbd>Ctrl+Alt+V</kbd>: pilih "Values" untuk paste tanpa formula, "Transpose" untuk rotasi baris↔kolom, "Multiply" untuk perkalian massal, atau "Formats" untuk copy hanya formatting-nya saja.</p>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">🔍</div>
+      <div class="tip-content">
+        <h4>Gunakan Named Range untuk Formula yang Lebih Readable</h4>
+        <p>Beri nama range dengan <code>Ctrl+F3</code> atau Name Box. Formula jadi jauh lebih mudah dibaca: <code>=VLOOKUP(A2, DataPegawai, 3, 0)</code> jauh lebih jelas dibanding <code>=VLOOKUP(A2, Sheet2!$A$2:$F$500, 3, 0)</code>.</p>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">📊</div>
+      <div class="tip-content">
+        <h4>Power Query: Import & Transform Data Otomatis</h4>
+        <p>Gunakan Power Query (Data → Get Data) untuk import CSV/Excel/Database, bersihkan data, dan transform otomatis. Setiap kali data source update, cukup klik Refresh — tanpa manual copy-paste lagi.</p>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <div class="tip-icon">🛡️</div>
+      <div class="tip-content">
+        <h4>Data Validation untuk Mencegah Input Salah</h4>
+        <p>Gunakan Data → Data Validation untuk batasi input: hanya angka dalam range tertentu, dropdown list dari range, atau tanggal yang valid. Tambahkan pesan error custom agar user mengerti apa yang harus diisi.</p>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">⚙️</div>
+      <div class="tip-content">
+        <h4>Freeze Panes + Split untuk Navigasi Data Besar</h4>
+        <p>Freeze baris header dengan View → Freeze Top Row, atau freeze multiple baris/kolom dengan klik sel di bawah-kanan area yang ingin di-freeze, lalu pilih Freeze Panes. Sangat membantu saat bekerja dengan ratusan baris.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== KOMBINASI FORMULA ===== -->
+  <section class="section" id="combo">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(64,196,255,0.1);">🔗</div>
+      <div>
+        <div class="section-title">Kombinasi Formula Powerful</div>
+        <div class="section-desc">Gabungan formula untuk menyelesaikan masalah kompleks</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+
+      <div class="combo-card">
+        <div class="combo-title">Lookup Dua Kriteria</div>
+        <div class="combo-desc">Cari data berdasarkan dua kondisi sekaligus (misal: nama + departemen)</div>
+        <div class="combo-formula">=INDEX(C:C, MATCH(1, (A:A=E1)*(B:B=F1), 0))<br><br>// Ctrl+Shift+Enter (Array Formula)<br>// atau gunakan XLOOKUP dengan MATCH</div>
+      </div>
+
+      <div class="combo-card">
+        <div class="combo-title">Hitung Umur Presisi</div>
+        <div class="combo-desc">Tampilkan umur dalam format "X tahun Y bulan Z hari"</div>
+        <div class="combo-formula">=DATEDIF(A2,TODAY(),"Y")&" tahun "&DATEDIF(A2,TODAY(),"YM")&" bulan "&DATEDIF(A2,TODAY(),"MD")&" hari"</div>
+      </div>
+
+      <div class="combo-card">
+        <div class="combo-title">Bersihkan & Standarisasi Nama</div>
+        <div class="combo-desc">Hapus spasi ekstra, huruf besar di awal, dan karakter aneh dari data nama</div>
+        <div class="combo-formula">=PROPER(TRIM(CLEAN(A2)))<br><br>// CLEAN → hapus karakter aneh<br>// TRIM → rapikan spasi<br>// PROPER → Huruf Besar Di Tiap Kata</div>
+      </div>
+
+      <div class="combo-card">
+        <div class="combo-title">Ekstrak Nama Depan & Belakang</div>
+        <div class="combo-desc">Pisahkan nama lengkap menjadi nama depan dan nama belakang secara otomatis</div>
+        <div class="combo-formula">// Nama Depan:<br>=LEFT(A2, FIND(" ",A2)-1)<br><br>// Nama Belakang:<br>=RIGHT(A2, LEN(A2)-FIND(" ",A2))</div>
+      </div>
+
+      <div class="combo-card">
+        <div class="combo-title">Cek Duplikat Data</div>
+        <div class="combo-desc">Tandai baris yang duplikat atau hitung berapa kali data muncul</div>
+        <div class="combo-formula">// Cek duplikat:<br>=IF(COUNTIF($A$2:$A2, A2)>1, "Duplikat", "Unik")<br><br>// Jumlah kemunculan:<br>=COUNTIF($A:$A, A2)</div>
+      </div>
+
+      <div class="combo-card">
+        <div class="combo-title">Dynamic Last N Average</div>
+        <div class="combo-desc">Rata-rata N data terakhir yang otomatis update saat data baru ditambahkan</div>
+        <div class="combo-formula">// Rata-rata 3 bulan terakhir:<br>=AVERAGE(OFFSET(A2, COUNT(A:A)-3, 0, 3, 1))<br><br>// Atau dengan INDIRECT:<br>=AVERAGE(INDIRECT("A"&(COUNTA(A:A)-2)&":A"&COUNTA(A:A)))</div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Excel Master Guide &nbsp;|&nbsp; Dibuat untuk meningkatkan produktivitas &nbsp;|&nbsp; <span>Happy Excelling! 🚀</span></p>
+</footer>
+
+</body>
+</html>
